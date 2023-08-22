@@ -17,7 +17,8 @@ keymap.set('', '<leader><cr>', "<cmd>noh<cr>", { silent = true})
 -- Tab keybinds
 keymap.set('', '<leader>tn', "<cmd>tabnew<cr>", { silent = true})
 keymap.set('', '<leader>tc', "<cmd>tabclose<cr>", { silent = true})
-keymap.set('', '<leader>t<leader', "<cmd>tabnext", {silent = true})
+keymap.set('', '<leader>t<leader>', "<cmd>tabnext<cr>", {silent = true})
+keymap.set('', '<leader>c', "<cmd>close<cr>", {silent = true})
 
 
 keymap.set('n', '0', '^')

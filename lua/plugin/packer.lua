@@ -18,9 +18,14 @@ local packer_bootstrap = ensure_packer()
 return require('packer').startup(function(use)
     use 'wbthomason/packer.nvim'
 
+    use {'ms-jpq/chadtree', branch = 'chad', run = 'python3 -m chadtree deps' }
+
     -- nvim-tree for file browser
-    use 'nvim-tree/nvim-tree.lua'
-    use 'nvim-tree/nvim-web-devicons'
+    -- use 'nvim-tree/nvim-tree.lua'
+    -- use 'nvim-tree/nvim-web-devicons'
+
+    -- Color Theme 
+    use 'nyoom-engineering/oxocarbon.nvim'
 
     -- set config
     if packer_bootstrap then

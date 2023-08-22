@@ -4,4 +4,6 @@
 require('plugin.packer')
 
 -- require config files
-require('plugin.plugin-config.nvim-tree')
+-- require('plugin.plugin_config.nvim-tree')
+require('plugin.plugin_config.chadtree')
+require('plugin.plugin_config.oxocarbon')
