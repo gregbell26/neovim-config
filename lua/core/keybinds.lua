@@ -1,6 +1,5 @@
 local keymap = vim.keymap
 
-
 -- <cr> == carriage return
 -- <leader> == ,
 
@@ -19,6 +18,7 @@ keymap.set('', '<leader>tn', "<cmd>tabnew<cr>", { silent = true})
 keymap.set('', '<leader>tc', "<cmd>tabclose<cr>", { silent = true})
 keymap.set('', '<leader>t<leader>', "<cmd>tabnext<cr>", {silent = true})
 keymap.set('', '<leader>c', "<cmd>close<cr>", {silent = true})
+keymap.set('', '<leader>q', "<cmd>qall<cr>", {silent = true})
 
 
 keymap.set('n', '0', '^')

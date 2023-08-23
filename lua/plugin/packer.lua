@@ -18,14 +18,49 @@ local packer_bootstrap = ensure_packer()
 return require('packer').startup(function(use)
     use 'wbthomason/packer.nvim'
 
-    use {'ms-jpq/chadtree', branch = 'chad', run = 'python3 -m chadtree deps' }
-
     -- nvim-tree for file browser
     -- use 'nvim-tree/nvim-tree.lua'
     -- use 'nvim-tree/nvim-web-devicons'
 
+    -- CHADtree for navigation
+    use {'ms-jpq/chadtree', branch = 'chad', run = 'python3 -m chadtree deps' }
+
+
     -- Color Theme 
-    use 'nyoom-engineering/oxocarbon.nvim'
+    use 'folke/tokyonight.nvim'
+
+
+    -- LSP stuff
+    -- LSP config
+    use 'neovim/nvim-lspconfig'
+
+    -- LSP auto complete stuff
+    use 'hrsh7th/cmp-nvim-lsp'
+    use 'hrsh7th/cmp-nvim-lsp-signature-help'
+    use 'hrsh7th/cmp-buffer'
+    use 'hrsh7th/cmp-path'
+    use 'hrsh7th/cmp-cmdline'
+    use 'hrsh7th/nvim-cmp'
+
+    -- LuaSnip for snipets
+    use 'L3MON4D3/LuaSnip'
+    use 'saadparwaiz1/cmp_luasnip'
+
+    -- Friendly Snippets bc why not
+    use 'rafamadriz/friendly-snippets'
+
+    -- Add mason for managing LSP servers
+    use 'williamboman/mason.nvim'
+    use 'williamboman/mason-lspconfig.nvim'
+
+    -- Add vim completions for lua server
+    use 'folke/neodev.nvim'
+
+    use 'BurntSushi/ripgrep'
+    use 'nvim-treesitter/nvim-treesitter'
+
+    -- Telescope for search
+    use { 'nvim-telescope/telescope.nvim', tag = '0.1.2',  requires = { {'nvim-lua/plenary.nvim'} } }
 
     -- set config
     if packer_bootstrap then

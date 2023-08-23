@@ -14,13 +14,13 @@ local chadtree_settings = {
 
     ["keymap.link"] = {},
     ["keymap.trash"] = {},
-    
+
     ["keymap.toggle_follow"] = {},
     ["keymap.toggle_version_control"] = {},
 
     ["view.sort_by"] = {"is_folder", "ext", "file_name"}
 
-    
+
 }
 
 

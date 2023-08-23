@@ -6,4 +6,9 @@ require('plugin.packer')
 -- require config files
 -- require('plugin.plugin_config.nvim-tree')
 require('plugin.plugin_config.chadtree')
-require('plugin.plugin_config.oxocarbon')
+require('plugin.plugin_config.tokyonight')
+require('plugin.plugin_config.telescope')
+
+-- add lsp stuffs
+require('plugin.lsp')
+require('plugin.lsp-keybinds')

@@ -1,0 +1,24 @@
+local keymap = vim.keymap
+local lsp = vim.lsp.buf
+local cmp = require('cmp')
+
+vim.api.nvim_create_autocmd('LspAttach', {
+    group = vim.api.nvim_create_augroup('UserLspConfig', {}),
+
+    callback = function(e)
+        local opts = { buffer = e.buf }
+
+        -- insert mode - alt + enter -> view sig help
+        keymap.set('i', "<M-cr>", lsp.signature_help, opts)
+
+        keymap.set('n', "<leader>k", lsp.hover, opts)
+
+        -- Add rename keybind - s + f6
+        keymap.set({'i', 'n'}, "<F18>",lsp.rename, opts)
+
+
+
+    end,
+
+})
+
