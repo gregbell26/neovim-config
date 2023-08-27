@@ -4,7 +4,7 @@ local mason_lsp_config = require('mason-lspconfig')
 mason.setup()
 
 mason_lsp_config.setup({
-    ensure_installed = {"lua_ls"},
+    ensure_installed = {"lua_ls", "pyright", "clangd"},
     automatic_installation = true,
 })
 
@@ -127,7 +127,12 @@ cmp.setup({
 
 -- NeoVim API plugin for Lua LSP
 local neodev = require('neodev')
-neodev.setup({})
+neodev.setup({
+    library = {
+        plugin = {'nvim-dap-ui'},
+        types = true,
+    }
+})
 
 -- Lua LSP
 lspconfig.lua_ls.setup({
@@ -140,6 +145,17 @@ lspconfig.lua_ls.setup({
     }
 
 })
+
+lspconfig.pyright.setup({
+    python = {
+      autoSearchPaths = true,
+      diagnosticMode = "workspace",
+      useLibraryCodeForTypes = true
+
+    }
+})
+
+lspconfig.clangd.setup({})
 
 
 

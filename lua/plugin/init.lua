@@ -8,6 +8,8 @@ require('plugin.packer')
 require('plugin.plugin_config.chadtree')
 require('plugin.plugin_config.tokyonight')
 require('plugin.plugin_config.telescope')
+require('plugin.plugin_config.luatab')
+require('plugin.plugin_config.lualine')
 
 -- add lsp stuffs
 require('plugin.lsp')

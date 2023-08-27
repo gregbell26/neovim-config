@@ -58,6 +58,12 @@ opt.errorbells = false
 -- Real gamers dont use the mouse
 opt.mouse = ''
 
+-- Allow tabs to show when we only have one tab
+-- 0 never 
+-- 1 more than 1
+-- 2 always
+opt.showtabline = 2
+
 -- ----------------
 -- Search Config
 -- ----------------
