@@ -11,6 +11,7 @@ mason_lsp_config.setup({
 
 local lspconfig = require('lspconfig')
 
+
 local lsp_defaults = lspconfig.util.default_config
 
 lsp_defaults.capabilities = vim.tbl_deep_extend(
@@ -146,13 +147,24 @@ lspconfig.lua_ls.setup({
 
 })
 
+local py_lsp = require("py_lsp")
+local util = require("lspconfig/util")
+
+py_lsp.setup({
+    default_venv_name = ".venv",
+})
+
 lspconfig.pyright.setup({
     python = {
       autoSearchPaths = true,
       diagnosticMode = "workspace",
       useLibraryCodeForTypes = true
 
-    }
+    },
+    root_name = function (fname)
+        return util.root_pattern(".git", "setup.py",  "setup.cfg", "pyproject.toml", "requirements.txt")(fname) or
+            util.path(fname)
+    end
 })
 
 lspconfig.clangd.setup({})

@@ -15,6 +15,8 @@ local chadtree_settings = {
     ["keymap.link"] = {},
     ["keymap.trash"] = {},
 
+    ["keymap.filter"] = {},
+
     ["keymap.toggle_follow"] = {},
     ["keymap.toggle_version_control"] = {},
 

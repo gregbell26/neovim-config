@@ -1,4 +1,4 @@
-require('telescope').setup()
+require('telescope').setup({})
 
 local builtins = require('telescope.builtin')
 local keymap = vim.keymap

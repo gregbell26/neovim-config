@@ -33,6 +33,7 @@ return require('packer').startup(function(use)
     -- LSP stuff
     -- LSP config
     use 'neovim/nvim-lspconfig'
+    use 'HallerPatrick/py_lsp.nvim'
 
     -- LSP auto complete stuff
     use 'hrsh7th/cmp-nvim-lsp'
