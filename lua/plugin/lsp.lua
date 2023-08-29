@@ -4,7 +4,7 @@ local mason_lsp_config = require('mason-lspconfig')
 mason.setup()
 
 mason_lsp_config.setup({
-    ensure_installed = {"lua_ls", "pyright", "clangd"},
+    ensure_installed = {"lua_ls", "pyright", "clangd", "texlab"},
     automatic_installation = true,
 })
 
@@ -168,6 +168,28 @@ lspconfig.pyright.setup({
 })
 
 lspconfig.clangd.setup({})
+
+
+lspconfig.texlab.setup({
+
+    filetypes = { "tex", "bib", },
+    texlab = {
+        build = {
+            args = {
+                "-X",
+                "compile",
+                "%f",
+                "--synctex",
+                "--keep-logs",
+                "--keep-intermediates",
+            },
+            executable = "tectonic",
+        },
+    }
+})
+
+
+
 
 
 

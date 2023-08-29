@@ -73,6 +73,9 @@ return require('packer').startup(function(use)
     -- Status config
     use { 'nvim-lualine/lualine.nvim', requires = { 'nvim-tree/nvim-web-devicons', opt = true } }
 
+    -- Git Buffer Stuff
+    use 'lewis6991/gitsigns.nvim'
+
     -- set config
     if packer_bootstrap then
         require('packer').sync()

@@ -10,6 +10,7 @@ require('plugin.plugin_config.tokyonight')
 require('plugin.plugin_config.telescope')
 require('plugin.plugin_config.luatab')
 require('plugin.plugin_config.lualine')
+require('plugin.plugin_config.gitsigns')
 
 -- add lsp stuffs
 require('plugin.lsp')
