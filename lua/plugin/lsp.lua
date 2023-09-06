@@ -4,13 +4,12 @@ local mason_lsp_config = require('mason-lspconfig')
 mason.setup()
 
 mason_lsp_config.setup({
-    ensure_installed = {"lua_ls", "pyright", "clangd", "texlab"},
+    ensure_installed = { "lua_ls", "pyright", "clangd", "texlab" },
     automatic_installation = true,
 })
 
 
 local lspconfig = require('lspconfig')
-
 
 local lsp_defaults = lspconfig.util.default_config
 
@@ -33,7 +32,7 @@ require('luasnip.loaders.from_vscode').lazy_load()
 -- ----------------
 -- Autocomplete
 -- ----------------
-vim.opt.completeopt = {'menu', 'menuone', 'noselect'}
+vim.opt.completeopt = { 'menu', 'menuone', 'noselect' }
 
 local cmp = require('cmp')
 local luasnip = require('luasnip')
@@ -42,17 +41,17 @@ local select_opts = { behavior = cmp.SelectBehavior.Select }
 
 cmp.setup({
     snippet = {
-        expand = function (args)
+        expand = function(args)
             luasnip.lsp_expand(args.body)
         end
     },
 
     sources = {
-        {name = 'nvim_lsp_signature_help'},
-        {name = 'path'},
-        {name = 'nvim_lsp', keyword_length = 1},
-        {name = 'buffer', keyword_length  = 3},
-        {name = 'luasnip', keyword_length = 2},
+        { name = 'nvim_lsp_signature_help' },
+        { name = 'path' },
+        { name = 'nvim_lsp',               keyword_length = 1 },
+        { name = 'buffer',                 keyword_length = 3 },
+        { name = 'luasnip',                keyword_length = 2 },
     },
 
     window = {
@@ -61,7 +60,7 @@ cmp.setup({
     },
 
     formatting = {
-        fields = {'menu', 'abbr', 'kind'},
+        fields = { 'menu', 'abbr', 'kind' },
         format = function(entry, item)
             -- we can get the source from entry.source.name
             return item
@@ -85,20 +84,19 @@ cmp.setup({
             else
                 fallback()
             end
-        end, {"i", "s"}),
+        end, { "i", "s" }),
 
         ['<tab>'] = cmp.mapping(function(fallback)
             local col = vim.fn.col('.') - 1
 
             if cmp.visible() then
                 cmp.select_next_item(select_opts)
-
             elseif col == 0 or vim.fn.getline('.'):sub(col, col):match('%s') then
                 fallback()
             else
                 cmp.complete()
             end
-        end, {"i", "s"}),
+        end, { "i", "s" }),
 
         ['<esp>'] = cmp.mapping.abort(),
 
@@ -130,7 +128,7 @@ cmp.setup({
 local neodev = require('neodev')
 neodev.setup({
     library = {
-        plugin = {'nvim-dap-ui'},
+        plugin = { 'nvim-dap-ui' },
         types = true,
     }
 })
@@ -156,13 +154,13 @@ py_lsp.setup({
 
 lspconfig.pyright.setup({
     python = {
-      autoSearchPaths = true,
-      diagnosticMode = "workspace",
-      useLibraryCodeForTypes = true
+        autoSearchPaths = true,
+        diagnosticMode = "workspace",
+        useLibraryCodeForTypes = true
 
     },
-    root_name = function (fname)
-        return util.root_pattern(".git", "setup.py",  "setup.cfg", "pyproject.toml", "requirements.txt")(fname) or
+    root_name = function(fname)
+        return util.root_pattern(".git", "setup.py", "setup.cfg", "pyproject.toml", "requirements.txt")(fname) or
             util.path(fname)
     end
 })
@@ -171,7 +169,6 @@ lspconfig.clangd.setup({})
 
 
 lspconfig.texlab.setup({
-
     filetypes = { "tex", "bib", },
     texlab = {
         build = {
@@ -187,9 +184,3 @@ lspconfig.texlab.setup({
         },
     }
 })
-
-
-
-
-
-

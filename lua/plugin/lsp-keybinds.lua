@@ -14,11 +14,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
         keymap.set('n', "<leader>k", lsp.hover, opts)
 
         -- Add rename keybind - s + f6
-        keymap.set({'i', 'n'}, "<F18>",lsp.rename, opts)
+        keymap.set({ 'i', 'n' }, "<F18>", lsp.rename, opts)
 
-
-
+        -- add formatting with C+S+l
+        keymap.set({ 'i', 'n', 'v' }, "<C-S-l>", lsp.format, opts)
     end,
 
 })
-
