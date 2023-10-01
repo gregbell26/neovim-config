@@ -58,7 +58,13 @@ return require('packer').startup(function(use)
     use 'folke/neodev.nvim'
 
     use 'BurntSushi/ripgrep'
-    use 'nvim-treesitter/nvim-treesitter'
+
+
+    use {'nvim-treesitter/nvim-treesitter', run = function()
+            local ts_update = require('nvim-treesitter.install').update({ with_sync = true })
+            ts_update()
+        end,
+    }
 
     -- Telescope for search
     use { 'nvim-telescope/telescope.nvim', tag = '0.1.2',  requires = { {'nvim-lua/plenary.nvim'} } }
@@ -66,6 +72,24 @@ return require('packer').startup(function(use)
     -- Debug Adapter
     use 'mfussenegger/nvim-dap'
     use { "rcarriga/nvim-dap-ui", requires = {"mfussenegger/nvim-dap"} }
+
+    -- Testing support
+    use {
+        "nvim-neotest/neotest",
+        requires = {
+            "nvim-lua/plenary.nvim",
+            "nvim-treesitter/nvim-treesitter",
+            "antoinemadec/FixCursorHold.nvim"
+        }
+    }
+
+    -- Add support for different test runners
+    use {
+        "nvim-neotest/neotest-python",
+        requires = {
+            "nvim-neotest/neotest",
+        },
+    }
 
     -- TabConfig
     use { 'alvarosevilla95/luatab.nvim', requires='kyazdani42/nvim-web-devicons' }

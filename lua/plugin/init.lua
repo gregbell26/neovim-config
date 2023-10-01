@@ -11,7 +11,11 @@ require('plugin.plugin_config.telescope')
 require('plugin.plugin_config.luatab')
 require('plugin.plugin_config.lualine')
 require('plugin.plugin_config.gitsigns')
+require('plugin.plugin_config.treesitter')
 
 -- add lsp stuffs
 require('plugin.lsp')
 require('plugin.lsp-keybinds')
+
+-- add testing stuffs
+require('plugin.plugin_config.neotest')

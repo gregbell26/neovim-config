@@ -107,6 +107,11 @@ cmp.setup({
     enabled = function()
         local context = require('cmp.config.context')
 
+        -- disable cmp inside of telescope
+        if vim.bo.buftype == 'prompt' then
+            return false
+        end
+
         if vim.api.nvim_get_mode().mode == 'c' then
             return true
         end
@@ -128,8 +133,10 @@ cmp.setup({
 local neodev = require('neodev')
 neodev.setup({
     library = {
-        plugin = { 'nvim-dap-ui' },
+        enabled = true,
+        plugin = { 'nvim-dap-ui', "neotest", "telescope.nvim" },
         types = true,
+        pathStrict = true,
     }
 })
 
