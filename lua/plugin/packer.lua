@@ -54,6 +54,9 @@ return require('packer').startup(function(use)
     use 'williamboman/mason.nvim'
     use 'williamboman/mason-lspconfig.nvim'
 
+    -- Add dianogistics that dont make me want to hang myself
+    use {'folke/trouble.nvim', requires= {'nvim-tree/nvim-web-devicons'}}
+
     -- Add vim completions for lua server
     use 'folke/neodev.nvim'
 

@@ -1,3 +1,4 @@
+local keymap = vim.keymap
 local neotest = require("neotest")
 
 
@@ -17,3 +18,6 @@ neotest.setup({
     }
 
 })
+
+keymap.set('n', '<F22>', function () require('neotest').run.run() end, nil)
+

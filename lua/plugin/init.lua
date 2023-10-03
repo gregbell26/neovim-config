@@ -12,6 +12,7 @@ require('plugin.plugin_config.luatab')
 require('plugin.plugin_config.lualine')
 require('plugin.plugin_config.gitsigns')
 require('plugin.plugin_config.treesitter')
+require('plugin.plugin_config.trouble')
 
 -- add lsp stuffs
 require('plugin.lsp')

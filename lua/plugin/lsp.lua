@@ -4,7 +4,7 @@ local mason_lsp_config = require('mason-lspconfig')
 mason.setup()
 
 mason_lsp_config.setup({
-    ensure_installed = { "lua_ls", "pyright", "clangd", "texlab" },
+    ensure_installed = { "lua_ls", "pyright", "clangd", "texlab", "ltex" },
     automatic_installation = true,
 })
 
@@ -20,7 +20,11 @@ lsp_defaults.capabilities = vim.tbl_deep_extend(
 )
 
 vim.diagnostic.config({
-    underline = false,
+    -- needs iTerm2 Testing to work correctly
+    underline = true,
+    -- I have disabled this as it really gets in the way imo
+    virtual_text = false,
+
 })
 
 -- ----------------
@@ -134,7 +138,7 @@ local neodev = require('neodev')
 neodev.setup({
     library = {
         enabled = true,
-        plugin = { 'nvim-dap-ui', "neotest", "telescope.nvim" },
+        plugin = { 'nvim-dap-ui', "neotest", "telescope.nvim", "lspconfig" },
         types = true,
         pathStrict = true,
     }
@@ -188,6 +192,15 @@ lspconfig.texlab.setup({
                 "--keep-intermediates",
             },
             executable = "tectonic",
+            onSave = true,
         },
+    }
+})
+
+lspconfig.ltex.setup({
+    settings = {
+        ltex = {
+            langauge = "en-US",
+        }
     }
 })

@@ -1,12 +1,11 @@
 local keymap = vim.keymap
 local lsp = vim.lsp.buf
-local cmp = require('cmp')
 
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('UserLspConfig', {}),
 
     callback = function(e)
-        local opts = { buffer = e.buf }
+        local opts = { buffer = e.buf, silent = true }
 
         -- insert mode - alt + enter -> view sig help
         keymap.set('i', "<M-cr>", lsp.signature_help, opts)
@@ -18,6 +17,24 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
         -- add formatting with C+S+l
         keymap.set({ 'i', 'n', 'v' }, "<C-S-l>", lsp.format, opts)
+
+        -- perfrom code action
+        keymap.set({ 'n', 'v' }, "<M-cr>", function() vim.lsp.buf.code_action() end, opts)
+
+        vim.api.nvim_create_autocmd("CursorHold", {
+            buffer = e.buf,
+            callback = function()
+                local opts2 = {
+                    focusable = false,
+                    close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
+                    border = 'rounded',
+                    source = 'always',
+                    prefix = ' ',
+                    scope = 'cursor',
+                }
+                vim.diagnostic.open_float(nil, opts2)
+            end,
+        })
     end,
 
 })
