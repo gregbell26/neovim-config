@@ -18,13 +18,10 @@ local packer_bootstrap = ensure_packer()
 return require('packer').startup(function(use)
     use 'wbthomason/packer.nvim'
 
-    -- nvim-tree for file browser
-    -- use 'nvim-tree/nvim-tree.lua'
-    -- use 'nvim-tree/nvim-web-devicons'
-
     -- CHADtree for navigation
     use {'ms-jpq/chadtree', branch = 'chad', run = 'python3 -m chadtree deps' }
 
+    use 'karb94/neoscroll.nvim'
 
     -- Color Theme 
     use 'folke/tokyonight.nvim'
@@ -62,7 +59,6 @@ return require('packer').startup(function(use)
 
     use 'BurntSushi/ripgrep'
 
-
     use {'nvim-treesitter/nvim-treesitter', run = function()
             local ts_update = require('nvim-treesitter.install').update({ with_sync = true })
             ts_update()
@@ -71,10 +67,16 @@ return require('packer').startup(function(use)
 
     -- Telescope for search
     use { 'nvim-telescope/telescope.nvim', tag = '0.1.2',  requires = { {'nvim-lua/plenary.nvim'} } }
+    use { 'nvim-telescope/telescope-dap.nvim', requires = {'nvim-telescope/telescope.nvim'} }
 
     -- Debug Adapter
     use 'mfussenegger/nvim-dap'
     use { "rcarriga/nvim-dap-ui", requires = {"mfussenegger/nvim-dap"} }
+    use {'theHamsta/nvim-dap-virtual-text', requires={"mfussenegger/nvim-dap"} }
+    use {'LiadOz/nvim-dap-repl-highlights', requires={"mfussenegger/nvim-dap"} }
+
+    -- add support for different debug adapters
+    use 'mfussenegger/nvim-dap-python'
 
     -- Testing support
     use {

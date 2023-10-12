@@ -4,7 +4,7 @@
 require('plugin.packer')
 
 -- require config files
--- require('plugin.plugin_config.nvim-tree')
+require('plugin.plugin_config.neoscroll')
 require('plugin.plugin_config.chadtree')
 require('plugin.plugin_config.tokyonight')
 require('plugin.plugin_config.telescope')
@@ -18,5 +18,10 @@ require('plugin.plugin_config.trouble')
 require('plugin.lsp')
 require('plugin.lsp-keybinds')
 
+-- add dap stuffs
+require('plugin.dap')
+require('plugin.dap-keybinds')
+
 -- add testing stuffs
 require('plugin.plugin_config.neotest')
+

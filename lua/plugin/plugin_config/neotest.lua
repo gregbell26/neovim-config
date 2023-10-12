@@ -19,5 +19,5 @@ neotest.setup({
 
 })
 
-keymap.set('n', '<F22>', function () require('neotest').run.run() end, nil)
-
+keymap.set('n', '<leader><S-r>', function () require('neotest').run.run() end, nil)
+keymap.set('n', '<leader><S-d>', function () require('neotest').run.run({strategy = 'dap'}) end, nil)

@@ -5,7 +5,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('UserLspConfig', {}),
 
     callback = function(e)
-        local opts = { buffer = e.buf, silent = true }
+        local opts = { buffer = e.buf, silent = false }
 
         -- insert mode - alt + enter -> view sig help
         keymap.set('i', "<M-cr>", lsp.signature_help, opts)
