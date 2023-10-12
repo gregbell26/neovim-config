@@ -63,11 +63,7 @@ dapui.setup({
         elements = {
             {
                 id = "scopes",
-                size = 0.50
-            },
-            {
-                id = "stacks",
-                size = 0.25
+                size = 0.
             },
             {
                 id = "watches",
