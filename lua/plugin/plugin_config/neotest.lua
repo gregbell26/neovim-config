@@ -15,6 +15,7 @@ neotest.setup({
                 return string.match(file_path, "test_?[%a%d_]*%.py$") ~= nil
             end,
         }),
+        require('neotest-gtest').setup({}),
     }
 
 })

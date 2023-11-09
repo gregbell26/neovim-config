@@ -204,3 +204,7 @@ lspconfig.ltex.setup({
         }
     }
 })
+
+
+
+require('lspconfig').omnisharp.setup({})
