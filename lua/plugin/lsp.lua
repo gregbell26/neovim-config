@@ -205,6 +205,10 @@ lspconfig.ltex.setup({
     }
 })
 
+lspconfig.omnisharp.setup({})
+
+lspconfig.docker_compose_language_service.setup({})
+lspconfig.dockerls.setup({})
 
 
-require('lspconfig').omnisharp.setup({})
+
