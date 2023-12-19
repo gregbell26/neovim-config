@@ -197,7 +197,25 @@ lspconfig.texlab.setup({
     }
 })
 
+
+local ltex_file_types = {
+    "bib",
+    "latex",
+    "gitcommit",
+    "markdown",
+    "plaintex",
+    "rst",
+    "rnoweb",
+    "tex",
+    "pandoc",
+    "rust",
+    "lua",
+    "python",
+    "html",
+}
+
 lspconfig.ltex.setup({
+    filetypes = ltex_file_types,
     settings = {
         ltex = {
             langauge = "en-US",
