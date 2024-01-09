@@ -39,6 +39,7 @@ return require('packer').startup(function(use)
     use 'hrsh7th/cmp-path'
     use 'hrsh7th/cmp-cmdline'
     use 'hrsh7th/nvim-cmp'
+    use 'jalvesaq/cmp-nvim-r'
 
     -- LuaSnip for snipets
     use 'L3MON4D3/LuaSnip'
@@ -46,6 +47,9 @@ return require('packer').startup(function(use)
 
     -- Friendly Snippets bc why not
     use 'rafamadriz/friendly-snippets'
+
+    -- r support
+    use 'jamespeapen/Nvim-R'
 
     -- Add mason for managing LSP servers
     use 'williamboman/mason.nvim'

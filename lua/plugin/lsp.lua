@@ -52,6 +52,7 @@ cmp.setup({
 
     sources = {
         { name = 'nvim_lsp_signature_help' },
+        { name = 'cmp_nvim_r' },
         { name = 'path' },
         { name = 'nvim_lsp',               keyword_length = 1 },
         { name = 'buffer',                 keyword_length = 3 },
