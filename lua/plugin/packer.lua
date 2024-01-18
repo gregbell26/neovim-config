@@ -48,9 +48,6 @@ return require('packer').startup(function(use)
     -- Friendly Snippets bc why not
     use 'rafamadriz/friendly-snippets'
 
-    -- r support
-    use 'jamespeapen/Nvim-R'
-
     -- Add mason for managing LSP servers
     use 'williamboman/mason.nvim'
     use 'williamboman/mason-lspconfig.nvim'

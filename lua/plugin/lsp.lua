@@ -4,7 +4,7 @@ local mason_lsp_config = require('mason-lspconfig')
 mason.setup()
 
 mason_lsp_config.setup({
-    ensure_installed = { "lua_ls", "pyright", "clangd", "texlab", "ltex"},
+    ensure_installed = { "lua_ls", "pyright", "clangd", "texlab", "ltex", },
     automatic_installation = true,
 })
 
