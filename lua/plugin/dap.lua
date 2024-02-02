@@ -7,6 +7,32 @@ local dapui = require("dapui")
 require('nvim-dap-repl-highlights').setup()
 require("dap-python").setup(vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python")
 
+dap.adapters.codelldb = {
+    type="server",
+    host="host",
+    port=1300,
+    executable = {
+        command = vim.fn.stdpath("data") .. "/mason/bin/codelldb",
+        args={"--port", "${port}"},
+    }
+}
+
+dap.configurations.cpp = {
+  {
+    name = "Launch file",
+    type = "codelldb",
+    request = "launch",
+    program = function()
+      return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+    end,
+    cwd = '${workspaceFolder}',
+    stopOnEntry = false,
+  },
+}
+
+dap.configurations.c = dap.configurations.cpp
+dap.configurations.rust = dap.configurations.cpp
+
 dap_vt.setup({
     enabled = true,
     enabled_commands = false,
