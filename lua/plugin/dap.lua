@@ -9,11 +9,10 @@ require("dap-python").setup(vim.fn.stdpath("data") .. "/mason/packages/debugpy/v
 
 dap.adapters.codelldb = {
     type="server",
-    host="host",
     port=1300,
     executable = {
         command = vim.fn.stdpath("data") .. "/mason/bin/codelldb",
-        args={"--port", "${port}"},
+        args={"--port", 1300},
     }
 }
 
