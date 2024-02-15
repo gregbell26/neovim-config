@@ -79,6 +79,7 @@ return require('packer').startup(function(use)
     -- add support for different debug adapters
     use 'mfussenegger/nvim-dap-python'
     use "alfaix/neotest-gtest"
+    use "Issafalcon/neotest-dotnet"
 
     -- Testing support
     use {

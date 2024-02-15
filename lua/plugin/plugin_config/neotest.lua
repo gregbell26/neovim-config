@@ -16,6 +16,11 @@ neotest.setup({
             end,
         }),
         require('neotest-gtest').setup({}),
+        require('neotest-dotnet')({
+            dap = {
+                justMyCode = false,
+            },
+        }),
     }
 
 })

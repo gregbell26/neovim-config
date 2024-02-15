@@ -16,6 +16,12 @@ dap.adapters.codelldb = {
     }
 }
 
+dap.adapters.netcoredbg = {
+    type = 'executable',
+    command = vim.fn.stdpath("data") .. '/packages/netcoredbg/netcoredbg',
+    args = {'--interpreter=vscode'}
+}
+
 dap.configurations.cpp = {
   {
     name = "Launch file",
