@@ -6,7 +6,7 @@ require('plugin.packer')
 -- require config files
 require('plugin.plugin_config.neoscroll')
 require('plugin.plugin_config.chadtree')
-require('plugin.plugin_config.tokyonight')
+require('plugin.plugin_config.colorscheme')
 require('plugin.plugin_config.telescope')
 require('plugin.plugin_config.luatab')
 require('plugin.plugin_config.lualine')

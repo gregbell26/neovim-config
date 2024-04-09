@@ -224,6 +224,7 @@ lspconfig.ltex.setup({
 })
 
 lspconfig.omnisharp.setup({})
+lspconfig.jdtls.setup({})
 
 lspconfig.docker_compose_language_service.setup({})
 lspconfig.dockerls.setup({})

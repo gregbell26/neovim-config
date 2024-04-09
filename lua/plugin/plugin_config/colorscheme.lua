@@ -7,5 +7,8 @@ tokyonight.setup({
     on_highlights =function (highlights, colors) end,
 })
 
+local github = require('github-theme')
 
-vim.cmd.colorscheme "tokyonight"
+github.setup({})
+
+vim.cmd.colorscheme("github_dark")

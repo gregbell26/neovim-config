@@ -25,6 +25,7 @@ return require('packer').startup(function(use)
 
     -- Color Theme 
     use 'folke/tokyonight.nvim'
+    use 'projekt0n/github-nvim-theme'
 
 
     -- LSP stuff
@@ -72,7 +73,7 @@ return require('packer').startup(function(use)
 
     -- Debug Adapter
     use 'mfussenegger/nvim-dap'
-    use { "rcarriga/nvim-dap-ui", requires = {"mfussenegger/nvim-dap"} }
+    use { "rcarriga/nvim-dap-ui", requires = {"mfussenegger/nvim-dap", "nvim-neotest/nvim-nio"} }
     use {'theHamsta/nvim-dap-virtual-text', requires={"mfussenegger/nvim-dap"} }
     use {'LiadOz/nvim-dap-repl-highlights', requires={"mfussenegger/nvim-dap"} }
 
