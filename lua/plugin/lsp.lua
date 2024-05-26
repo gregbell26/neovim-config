@@ -145,89 +145,96 @@ neodev.setup({
     }
 })
 
--- Lua LSP
-lspconfig.lua_ls.setup({
-    settings = {
-        Lua = {
-            completion = {
-                callSnippet = "Replace"
-            }
-        }
-    }
+-- Automatically setup all servers!
 
-})
+mason_lsp_config.setup_handlers{
+    -- generic
+    function (server_name)
+        -- set up with default opts
+        lspconfig[server_name].setup({})
+    end,
 
-local py_lsp = require("py_lsp")
-local util = require("lspconfig/util")
+    -- Python
+    ["pyright"] = function ()
+        local py_lsp = require("py_lsp")
+        local util = require("lspconfig/util")
 
-py_lsp.setup({
-    default_venv_name = ".venv",
-})
+        py_lsp.setup({
+            default_venv_name = ".venv",
+        })
 
-lspconfig.pyright.setup({
-    python = {
-        autoSearchPaths = true,
-        diagnosticMode = "workspace",
-        useLibraryCodeForTypes = true
+        lspconfig.pyright.setup({
+            python = {
+                autoSearchPaths = true,
+                diagnosticMode = "workspace",
+                useLibraryCodeForTypes = true
 
-    },
-    root_name = function(fname)
-        return util.root_pattern(".git", "setup.py", "setup.cfg", "pyproject.toml", "requirements.txt")(fname) or
-            util.path(fname)
-    end
-})
-
-lspconfig.clangd.setup({})
-
-
-lspconfig.texlab.setup({
-    filetypes = { "tex", "bib", },
-    texlab = {
-        build = {
-            args = {
-                "-X",
-                "compile",
-                "%f",
-                "--synctex",
-                "--keep-logs",
-                "--keep-intermediates",
             },
-            executable = "tectonic",
-            onSave = true,
-        },
-    }
-})
+            root_name = function(fname)
+                return util.root_pattern(".git", "setup.py", "setup.cfg", "pyproject.toml", "requirements.txt")(fname) or
+                    util.path(fname)
+            end
+        })
+    end,
 
-local ltex_file_types = {
-    "bib",
-    "latex",
-    "gitcommit",
-    "markdown",
-    "plaintex",
-    "rst",
-    "rnoweb",
-    "tex",
-    "pandoc",
-    "rust",
-    "lua",
-    "python",
-    "html",
-}
+    -- Lua
+    ["lua_ls"] = function()
+        lspconfig.lua_ls.setup({
+            settings = {
+                Lua = {
+                    completion = {
+                        callSnippet = "Replace"
+                    }
+                }
+            }
 
-lspconfig.ltex.setup({
-    filetypes = ltex_file_types,
-    settings = {
-        ltex = {
-            langauge = "en-US",
+        })
+    end,
+
+    -- LaTeX and tex-like
+    ["texlab"] = function ()
+        lspconfig.texlab.setup({
+            filetypes = { "tex", "bib", },
+            texlab = {
+                build = {
+                    args = {
+                        "-X",
+                        "compile",
+                        "%f",
+                        "--synctex",
+                        "--keep-logs",
+                        "--keep-intermediates",
+                    },
+                    executable = "tectonic",
+                    onSave = true,
+                },
+            }
+        })
+    end,
+
+    -- spellcheck
+    ["ltex"] = function()
+        local ltex_file_types = {
+            "bib",
+            "latex",
+            "gitcommit",
+            "markdown",
+            "plaintex",
+            "rst",
+            "rnoweb",
+            "tex",
+            "pandoc",
+            "html",
         }
-    }
-})
 
-lspconfig.omnisharp.setup({})
-lspconfig.jdtls.setup({})
+        lspconfig.ltex.setup({
+            filetypes = ltex_file_types,
+            settings = {
+                ltex = {
+                    langauge = "en-US",
+                }
+            }
+        })
 
-lspconfig.docker_compose_language_service.setup({})
-lspconfig.dockerls.setup({})
-
-
-
+    end,
+}
