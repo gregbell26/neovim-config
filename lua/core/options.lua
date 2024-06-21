@@ -91,11 +91,16 @@ opt.tabstop = 4
 opt.ai = true
 
 -- smart indent
-opt.si = true
+-- Disableing due issues with python / JS
+-- treesitter also has support for this
+-- opt.si = true
 
 -- Wrap lines
 opt.wrap = true
 
+-- force signcolumn to always be open
+-- see `:h signcolumn`
+opt.signcolumn = "yes";
 
 
 
