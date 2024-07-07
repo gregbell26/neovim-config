@@ -18,9 +18,6 @@ local packer_bootstrap = ensure_packer()
 return require('packer').startup(function(use)
     use 'wbthomason/packer.nvim'
 
-    -- CHADtree for navigation
-    use {'ms-jpq/chadtree', branch = 'chad', run = 'python3 -m chadtree deps' }
-
     use 'karb94/neoscroll.nvim'
 
     -- Color Theme 
@@ -40,7 +37,6 @@ return require('packer').startup(function(use)
     use 'hrsh7th/cmp-path'
     use 'hrsh7th/cmp-cmdline'
     use 'hrsh7th/nvim-cmp'
-    use 'jalvesaq/cmp-nvim-r'
 
     -- LuaSnip for snipets
     use 'L3MON4D3/LuaSnip'
@@ -67,9 +63,16 @@ return require('packer').startup(function(use)
         end,
     }
 
+    use 'APZelos/blamer.nvim'
+
     -- Telescope for search
     use { 'nvim-telescope/telescope.nvim', tag = '0.1.2',  requires = { {'nvim-lua/plenary.nvim'} } }
     use { 'nvim-telescope/telescope-dap.nvim', requires = {'nvim-telescope/telescope.nvim'} }
+
+    use {
+        "nvim-telescope/telescope-file-browser.nvim",
+        requires = { "nvim-telescope/telescope.nvim", "nvim-lua/plenary.nvim" }
+    }
 
     -- Debug Adapter
     use 'mfussenegger/nvim-dap'
