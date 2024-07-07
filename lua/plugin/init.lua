@@ -5,6 +5,10 @@ require('plugin.packer')
 
 -- require config files
 require('plugin.plugin_config.neoscroll')
+<<<<<<< HEAD
+=======
+require('plugin.plugin_config.chadtree')
+>>>>>>> 92f211c962f25e4d1a01bc817d611c5c3d708e2a
 require('plugin.plugin_config.colorscheme')
 require('plugin.plugin_config.telescope')
 require('plugin.plugin_config.luatab')
