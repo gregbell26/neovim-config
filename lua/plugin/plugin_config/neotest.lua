@@ -1,6 +1,13 @@
 local keymap = vim.keymap
 local neotest = require("neotest")
 
+local get_python_path = function ()
+    if vim.loop.os_uname().sysname == "Windows_NT" then
+        return ".venv/Scripts/python.exe"
+    end
+
+    return ".venv/bin/python"
+end
 
 neotest.setup({
     adapters = {
@@ -9,7 +16,7 @@ neotest.setup({
                 justMyCode = false,
             },
 
-            python = ".venv/bin/python",
+            python = get_python_path(),
 
             is_test_file = function (file_path)
                 return string.match(file_path, "test_?[%a%d_]*%.py$") ~= nil

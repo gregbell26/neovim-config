@@ -3,9 +3,18 @@ local dap = require("dap")
 local dapui = require("dapui")
 
 
+local get_python_path = function ()
+    if vim.loop.os_uname().sysname == "Windows_NT" then
+        return "/mason/packages/debugpy/venv/Scripts/python.exe"
+    end
+
+    return "/mason/packages/debugpy/venv/bin/python"
+end
 
 require('nvim-dap-repl-highlights').setup()
-require("dap-python").setup(vim.fn.stdpath("data") .. "/mason/packages/debugpy/venv/bin/python")
+
+
+require("dap-python").setup(vim.fn.stdpath("data") .. get_python_path())
 
 dap.adapters.codelldb = {
     type="server",

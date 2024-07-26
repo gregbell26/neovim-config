@@ -20,10 +20,8 @@ lsp_defaults.capabilities = vim.tbl_deep_extend(
 )
 
 vim.diagnostic.config({
-    -- needs iTerm2 Testing to work correctly
     underline = true,
-    -- I have disabled this as it really gets in the way imo
-    virtual_text = false,
+    virtual_text = true,
 
 })
 
@@ -156,12 +154,7 @@ mason_lsp_config.setup_handlers{
 
     -- Python
     ["pyright"] = function ()
-        local py_lsp = require("py_lsp")
         local util = require("lspconfig/util")
-
-        py_lsp.setup({
-            default_venv_name = ".venv",
-        })
 
         lspconfig.pyright.setup({
             python = {
