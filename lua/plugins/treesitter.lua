@@ -3,4 +3,7 @@ return {
     lazy = false,
     branch = "main",
     build = ":TSUpdate",
+    config = function()
+        require("nvim-treesitter").install({ "lua", "dockerfile", "go", "helm", "java", "python", "terraform", "latex", "bibtex", "typescript", "tsx", "jsx" })
+    end
 }
