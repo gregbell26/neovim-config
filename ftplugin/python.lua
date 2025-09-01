@@ -1,4 +1,3 @@
-require("nvim-treesitter").install({"python"})
 vim.lsp.config("pyright", {
     settings = {
         python = {
