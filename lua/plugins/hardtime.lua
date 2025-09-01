@@ -6,7 +6,9 @@ return {
         disabled_keys = {
             ["<Left>"] = { "n" },
             ["<Right>"] = { "n" },
-        }
-
+        },
+        disabled_filetypes = {
+            ["snacks*"] = true,
+        },
     },
 }
