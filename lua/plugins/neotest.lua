@@ -1,14 +1,15 @@
 return {
     {
         "rcasia/neotest-java",
-        ft = "java",
         dependencies = {
             "mfussenegger/nvim-jdtls",
         },
     },
     {
         "nvim-neotest/neotest-python",
-        ft = "python"
+    },
+    {
+        "nsidorenco/neotest-vstest",
     },
     {
         "nvim-neotest/neotest",
@@ -32,6 +33,7 @@ return {
                     require("neotest-java")({
                         incremental_build = true,
                     }),
+                    require("neotest-vstest")
                 }
             })
         end,
