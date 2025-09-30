@@ -1,6 +1,32 @@
--- harper config so i dont need to repeat it a billion times
-
 vim.lsp.config("harper_ls", {
+    filetypes = {
+        'c',
+        'cpp',
+        'cs',
+        'gitcommit',
+        'go',
+        'html',
+        'java',
+        'javascript',
+        'lua',
+        'markdown',
+        'nix',
+        'python',
+        'ruby',
+        'rust',
+        'swift',
+        'toml',
+        "tex",
+        'typescript',
+        'typescriptreact',
+        'haskell',
+        'cmake',
+        'typst',
+        'php',
+        'dart',
+        'clojure',
+        'sh',
+    },
     settings = {
         ["harper-ls"] = {
             linters = {
@@ -22,7 +48,7 @@ vim.lsp.config("harper_ls", {
             markdown = {
                 IgnoreLinkTitle = false
             },
-            diagnosticSeverity = "hint",
+            diagnosticSeverity = "warning",
             isolateEnglish = false,
             dialect = "American",
             maxFileLength = 120000,
@@ -30,3 +56,5 @@ vim.lsp.config("harper_ls", {
         }
     },
 })
+
+vim.lsp.enable("harper_ls")
