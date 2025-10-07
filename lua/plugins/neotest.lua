@@ -33,7 +33,11 @@ return {
                     require("neotest-java")({
                         incremental_build = true,
                     }),
-                    require("neotest-vstest")
+                    require("neotest-vstest")({
+                        dap_settings = {
+                            type = "coreclr",
+                        }
+                    }),
                 }
             })
         end,
