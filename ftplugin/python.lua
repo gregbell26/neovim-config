@@ -3,12 +3,13 @@ vim.lsp.config("pyright", {
         python = {
             analysis = {
                 diagnosticMode = "workspace",
-                typeCheckingMode = "strict",
+                typeCheckingMode = "standard",
                 autoImportCompletions = true,
                 useLibraryCodeForTypes = true,
             },
         },
     },
 })
+
 vim.lsp.enable("pyright")
 vim.treesitter.start()

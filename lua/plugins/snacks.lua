@@ -32,7 +32,9 @@ return {
             replace_netrw = true,
         },
         indent = { enabled = true },
-        input = { enabled = true },
+        input = {
+            enabled = true,
+        },
         picker = {
             win = {
                 -- input window
@@ -115,7 +117,7 @@ return {
         { "fg",        function() Snacks.picker.grep() end,        desc = "Find Text" },
         { "<leader>1", function() Snacks.explorer.open() end,      desc = "Explorer" },
         { "<leader>6", function() Snacks.picker.diagnostics() end, desc = "Diagnostics" },
-        { "<leader>t", function() Snacks.terminal.toggle() end, desc = "Terminal" },
+        { "<leader>t", function() Snacks.terminal.toggle() end,    desc = "Terminal" },
 
     },
 }

@@ -12,3 +12,4 @@ vim.lsp.config("texlab", {
 })
 vim.lsp.enable("texlab")
 
+vim.o.spell = true

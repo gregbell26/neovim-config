@@ -16,7 +16,6 @@ vim.lsp.config("harper_ls", {
         'rust',
         'swift',
         'toml',
-        "tex",
         'typescript',
         'typescriptreact',
         'haskell',
