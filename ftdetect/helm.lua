@@ -1,6 +1,6 @@
 vim.filetype.add({
     pattern = {
-        ["Charts.yaml"] = "helm",
-        ["values.*.yaml"] = "helm",
+        ["Charts.yaml"] = "yaml.helm",
+        ["values.*.yaml"] = "yaml.helm",
     },
 })
