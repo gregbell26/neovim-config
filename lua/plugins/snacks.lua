@@ -111,6 +111,9 @@ return {
         scroll = { enabled = true },
         statuscolumn = { enabled = true },
         words = { enabled = true },
+        gh = {
+
+        }
     },
     keys = {
         { "ff",        function() Snacks.picker.files() end,       desc = "Find Files" },

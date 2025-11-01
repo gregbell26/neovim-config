@@ -13,4 +13,18 @@ elseif vim.bo.filetype == "yaml.docker-compose" then
 elseif vim.bo.filetype == "yaml.heml" then
     vim.lsp.enable("helm_ls")
     vim.treesitter.start(nil, "helm")
+else
+    local config = {
+        settings = {
+            redhat = { telemetry = { enabled = false } },
+            yaml = { format = { enable = true } },
+            schemaStore = {
+                enable = true,
+                url = "",
+            },
+            schemas = require("schemastore").yaml.schemas(),
+        }
+    }
+    vim.lsp.config("yamlls", config)
+    vim.lsp.enable("yamlls")
 end
