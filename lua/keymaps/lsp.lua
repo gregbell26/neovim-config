@@ -1,3 +1,12 @@
+--- @param options vim.lsp.LocationOpts.OnList
+local function open_list(options)
+    vim.ui.select(options.items, {
+        prompt = options.title,
+    }, function(item, idx)
+    end)
+end
+
+
 vim.api.nvim_create_autocmd('LspAttach', {
     callback = function(_)
         vim.keymap.set("n", "ca", function() vim.lsp.buf.code_action() end)
