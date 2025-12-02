@@ -103,7 +103,7 @@ return {
                 enabled = true,
 
                 -- Number of characters after which to break the line
-                after = 30,
+                after = 40,
             },
 
             -- Custom format function for diagnostic messages
